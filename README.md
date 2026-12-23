@@ -33,7 +33,7 @@ claude mcp add --transport http --scope user wizmessage https://wizmessage.com/m
 claude mcp login wizmessage
 ```
 
-Your browser opens WizMessage. Sign in as the account owner and check the page before you press **Allow**: every number and every permission is ticked at first, sending included, so untick what the app must not use.
+Your browser opens WizMessage. Sign in as the account owner and check the page before you press **Allow**: every number and every permission is ticked at first, sending included (only creating chatbot flows starts off), so untick what the app must not use.
 
 ### With a key
 
@@ -62,6 +62,7 @@ Blocks for VS Code, Antigravity, Cline, Zed, opencode, Claude Desktop and n8n: [
 | `list_conversations` | Conversations, most recent first; filter by status, unread, assignee, name or phone | no |
 | `get_conversation` | The messages of one conversation, and until when a free-form reply is allowed | no |
 | `get_message_status` | Sent, delivered, read or failed, with the reason | no |
+| `get_message_media` | The photo or file of a message, for 7 days after a contact sent it; the download link works for 10 minutes | no |
 | `list_templates` | Message templates with status, text and variables | no |
 | `get_template` | One template in full | no |
 | `list_team_members` | Who a conversation can be assigned to | no |
@@ -69,6 +70,7 @@ Blocks for VS Code, Antigravity, Cline, Zed, opencode, Claude Desktop and n8n: [
 | `send_text_message` | A free-form reply inside the 24-hour customer service window | sends |
 | `send_media_message` | An image, video, document or audio inside the window | sends |
 | `send_template_message` | An approved template; can start or reopen a conversation | sends |
+| `create_flow` | A chatbot flow built from a description, saved switched off until the owner reviews it; uses one AI flow credit | yes |
 
 A connection sees only the tools its permissions allow.
 
