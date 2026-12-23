@@ -1,4 +1,6 @@
-# WizMessage MCP server
+# WizMessage: MCP server for WhatsApp Business
+
+[![WizMessage MCP connector](https://glama.ai/mcp/connectors/com.wizmessage/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.wizmessage/mcp)
 
 [WizMessage](https://wizmessage.com/pages/mcp) is a team inbox for WhatsApp Business. Its hosted MCP server lets AI agents read chats, reply and send approved templates.
 
@@ -37,7 +39,11 @@ Your browser opens WizMessage. Sign in as the account owner and check the page b
 
 ### With a key
 
-Make the key in WizMessage under **AI Agents (MCP)**. It is shown once, inside a setup block for your tool. For Cursor (`~/.cursor/mcp.json`):
+Make the key in WizMessage under **AI Agents (MCP)**. It is shown once, inside a setup block for your tool. In the examples below, replace `YOUR_API_KEY` with it. Keys are secret, although they start with `pk_live_`. Keep them out of project files and chats.
+
+#### Cursor
+
+`~/.cursor/mcp.json`
 
 ```json
 {
@@ -52,7 +58,60 @@ Make the key in WizMessage under **AI Agents (MCP)**. It is shown once, inside a
 }
 ```
 
-Blocks for VS Code, Antigravity, Cline, Zed, opencode, Claude Desktop and n8n: [wizmessage.com/pages/mcp](https://wizmessage.com/pages/mcp). Keys are secret, although they start with `pk_live_`. Keep them out of project files and chats.
+#### VS Code (GitHub Copilot)
+
+`~/.copilot/mcp-config.json`
+
+```json
+{
+  "mcpServers": {
+    "wizmessage": {
+      "type": "http",
+      "url": "https://wizmessage.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      },
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+#### Zed
+
+`settings.json`
+
+```json
+{
+  "context_servers": {
+    "wizmessage": {
+      "url": "https://wizmessage.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+#### n8n
+
+Add the MCP Client node or tool, choose the **HTTP Streamable** transport and enter `https://wizmessage.com/mcp`. Use header authentication: the name is `X-API-Key`, the value is your key.
+
+#### Other clients
+
+Blocks for Antigravity, Cline, opencode, Claude Desktop and the OpenAI API: [wizmessage.com/pages/mcp](https://wizmessage.com/pages/mcp).
+
+## What you can ask
+
+- "Show my unread WhatsApp conversations and say which ones need an answer today."
+- "Sum up the conversation with this customer and draft a reply. Do not send it."
+- "Which of my message templates are approved, and which variables do they need?"
+- "Was my last message to this customer delivered? If not, why?"
+- "Assign this conversation to a teammate and mark it as read."
+- "Draft a chatbot flow that answers questions about opening hours."
+
+The agent can do only what you allowed. Reading and sending are separate permissions.
 
 ## Tools
 

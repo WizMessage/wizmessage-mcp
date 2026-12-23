@@ -1,0 +1,13 @@
+# Changelog
+
+Changes to this documentation and to what it describes.
+
+## 2026-12-23
+
+- New tools in the documentation: `get_message_media` opens photos and files, `create_flow` drafts a chatbot flow.
+- Claude and Claude Code sign in, no key needed.
+- Setup for VS Code, Zed and n8n, and example questions.
+
+## 2026-11-25
+
+- First version. The server is in the MCP Registry as `com.wizmessage/mcp`.
