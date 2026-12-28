@@ -10,7 +10,7 @@ This repository holds documentation only. WizMessage is a hosted commercial serv
 |---|---|
 | Address | `https://wizmessage.com/mcp` (Streamable HTTP) |
 | MCP Registry | `com.wizmessage/mcp` |
-| Sign in | ChatGPT, Codex, Claude, Claude Code |
+| Sign in | ChatGPT, Codex, Claude, Claude Code, Grok, Grok Build (formerly Cursor) |
 | API key | every other MCP client |
 | Needs | an active Wiz Bot or Wiz Pro plan, and a WhatsApp Business number connected to WizMessage |
 | Built on | Meta's WhatsApp Business Platform (Cloud API) |
@@ -35,13 +35,30 @@ claude mcp add --transport http --scope user wizmessage https://wizmessage.com/m
 claude mcp login wizmessage
 ```
 
-Your browser opens WizMessage. Sign in as the account owner and check the page before you press **Allow**: every number and every permission is ticked at first, sending included (only creating chatbot flows starts off), so untick what the app must not use.
+**Grok:** on grok.com, open **Connect Apps**, choose **Add a custom connector** and enter `https://wizmessage.com/mcp`. Step by step: [connect Grok to WhatsApp](https://wizmessage.com/blog/how-to-connect-grok-to-whatsapp).
+
+**Grok Build (formerly Cursor):** add this to `~/.cursor/mcp.json`, then press **Sign In** next to wizmessage under **Customize > MCPs**. Step by step: [connect Cursor to WhatsApp](https://wizmessage.com/blog/how-to-connect-cursor-to-whatsapp).
+
+```json
+{
+  "mcpServers": {
+    "wizmessage": {
+      "url": "https://wizmessage.com/mcp",
+      "auth": {
+        "CLIENT_ID": "https://cursor.com/oauth/mcp-client.json"
+      }
+    }
+  }
+}
+```
+
+Your browser opens WizMessage. Sign in as the account owner and check the page before you press **Allow**: every number and most permissions are ticked at first, so untick what the app must not use. Creating chatbot flows starts off. Sending starts on for ChatGPT, Codex, Claude and Claude Code, and off for Grok and Grok Build, because these two may send without asking you first.
 
 ### With a key
 
 Make the key in WizMessage under **AI Agents (MCP)**. It is shown once, inside a setup block for your tool. In the examples below, replace `YOUR_API_KEY` with it. Keys are secret, although they start with `pk_live_`. Keep them out of project files and chats.
 
-#### Cursor
+#### Grok Build (formerly Cursor)
 
 `~/.cursor/mcp.json`
 
@@ -160,6 +177,6 @@ Made by [Beth Technologies](https://wizmessage.com/).
 
 ## Trademarks
 
-WhatsApp and Meta are trademarks of Meta Platforms, Inc. or its affiliates. ChatGPT, Codex, Claude, Cursor, VS Code and the other product names belong to their owners. All of them are used here only to say what the server works with.
+WhatsApp and Meta are trademarks of Meta Platforms, Inc. or its affiliates. ChatGPT, Codex, Claude, Grok, Grok Build, Cursor, VS Code and the other product names belong to their owners. All of them are used here only to say what the server works with.
 
 WizMessage is a product of Beth Technologies. It is not made, sponsored or endorsed by Meta, WhatsApp or any other company named here. This repository contains no code, logos, images or documentation text of Meta or WhatsApp. Trademark or copyright question: info@bethtechnologies.com.

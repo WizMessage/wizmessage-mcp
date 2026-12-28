@@ -2,6 +2,10 @@
 
 Changes to this documentation and to what it describes.
 
+## 2026-12-28
+
+- Grok and Grok Build (formerly Cursor) sign in, no key needed. Sending starts off for both.
+
 ## 2026-12-23
 
 - New tools in the documentation: `get_message_media` opens photos and files, `create_flow` drafts a chatbot flow.
