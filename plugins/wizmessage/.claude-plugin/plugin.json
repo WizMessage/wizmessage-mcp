@@ -1,0 +1,17 @@
+{
+  "name": "wizmessage",
+  "displayName": "WizMessage",
+  "version": "1.0.0",
+  "description": "Work through your WhatsApp Business inbox in WizMessage: find the chats that wait for an answer, draft and send replies, send approved templates, and check whether a message was delivered.",
+  "author": {
+    "name": "Beth Technologies",
+    "email": "info@bethtechnologies.com",
+    "url": "https://wizmessage.com"
+  },
+  "homepage": "https://wizmessage.com/pages/mcp",
+  "repository": "https://github.com/WizMessage/wizmessage-mcp",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://wizmessage.com/pages/privacy-policy",
+  "keywords": ["whatsapp", "whatsapp-business", "team-inbox", "customer-messaging", "message-templates"]
+}

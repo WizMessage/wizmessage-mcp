@@ -2,6 +2,10 @@
 
 Changes to this documentation and to what it describes.
 
+## 2027-01-01
+
+- A Claude plugin in `plugins/wizmessage`: the connector and three skills (get started, chats that need a reply, send a template).
+
 ## 2026-12-28
 
 - Grok and Grok Build (formerly Cursor) sign in, no key needed. Sending starts off for both.
